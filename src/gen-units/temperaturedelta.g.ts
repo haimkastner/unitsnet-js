@@ -297,7 +297,7 @@ export class TemperatureDelta extends BaseUnit {
                 case TemperatureDeltaUnits.Kelvins: return this.value;
                 case TemperatureDeltaUnits.DegreesCelsius: return this.value;
                 case TemperatureDeltaUnits.DegreesDelisle: {
-                    const v4 = super.internalDivide(3, 2);
+                    const v4 = super.internalDivide(-3, 2);
                     return super.internalMultiply(this.value, v4);
                 }
                 case TemperatureDeltaUnits.DegreesFahrenheit: {
@@ -343,7 +343,7 @@ export class TemperatureDelta extends BaseUnit {
                 case TemperatureDeltaUnits.Kelvins: return value;
                 case TemperatureDeltaUnits.DegreesCelsius: return value;
                 case TemperatureDeltaUnits.DegreesDelisle: {
-                    const v4 = super.internalDivide(2, 3);
+                    const v4 = super.internalDivide(-2, 3);
                     return super.internalMultiply(value, v4);
                 }
                 case TemperatureDeltaUnits.DegreesFahrenheit: {

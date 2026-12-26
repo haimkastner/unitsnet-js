@@ -265,6 +265,9 @@ export namespace HighLevelTsc {
      * @returns {ts.ExpressionStatement} A TypeScript Expression Statement representing a numeric literal
      */
     export function createNumericLiteralExpressionStatement(value: string): ts.ExpressionStatement {
+        if (value.startsWith('-')) {
+            return ts.createExpressionStatement(ts.createPrefix(ts.SyntaxKind.MinusToken, ts.createNumericLiteral(value.slice(1))));
+        }
         return ts.createExpressionStatement(ts.createNumericLiteral(value));
     }
 

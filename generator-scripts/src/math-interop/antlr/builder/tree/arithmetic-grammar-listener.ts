@@ -15,6 +15,7 @@ import {
     EquationStringContext,
     OpSqrtContext,
     OpModContext,
+    SignedAtomContext,
 } from '../../grammatical/arithmeticParser';
 import { ConstantNode } from '../nodes/constant-node';
 import { ExpressionNode } from '../nodes/expression-node';
@@ -177,7 +178,10 @@ export class ArithmeticGrammarListener implements ArithmeticListener, ParseTreeL
      */
     public exitScientific(ctx: ScientificContext): void {
         this.logMessage(`Exit Scientific - ${ctx.text}`);
-        this._unconsumedNodes.push(new ConstantNode(this._idGenerator, ctx.text))
+        // The sign is not part of the number token, it belongs to the enclosing signedAtom
+        const signedAtom = ctx.parent?.parent;
+        const isNegative = signedAtom instanceof SignedAtomContext && signedAtom.MINUS().length % 2 === 1;
+        this._unconsumedNodes.push(new ConstantNode(this._idGenerator, isNegative ? `-${ctx.text}` : ctx.text))
     }
 
     /**

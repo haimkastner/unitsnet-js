@@ -324,7 +324,7 @@ export class Temperature extends BaseUnit {
                 }
                 case TemperatureUnits.DegreesDelisle: {
                     const v3 = super.internalSubtract(this.value, 373.15);
-                    const v6 = super.internalDivide(3, 2);
+                    const v6 = super.internalDivide(-3, 2);
                     return super.internalMultiply(v3, v6);
                 }
                 case TemperatureUnits.DegreesFahrenheit: {
@@ -384,7 +384,7 @@ export class Temperature extends BaseUnit {
                     return super.internalAdd(v3, 273.15);
                 }
                 case TemperatureUnits.DegreesDelisle: {
-                    const v4 = super.internalDivide(2, 3);
+                    const v4 = super.internalDivide(-2, 3);
                     const v5 = super.internalMultiply(value, v4);
                     return super.internalAdd(v5, 373.15);
                 }

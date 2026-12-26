@@ -9,6 +9,8 @@ import {
     Length,
     LengthDto,
     LengthUnits,
+    Temperature,
+    TemperatureUnits,
     setOperatorOverride,
     unsetAllOperatorOverrides,
     unsetOperatorOverride
@@ -196,6 +198,13 @@ describe('Unitsnet - tests', () => {
             expect(angle.toString(AngleUnits.Radians, {
                 extendDigitsToFirstFraction: true
             })).equal(defaultString);
+        });
+
+        it('Should keep the sign of negative constants when operators are overridden', () => {
+            setOperatorOverride(ArithmeticOperation.Add, (a, b) => a + b);
+            const freezing = new Temperature(0, TemperatureUnits.DegreesCelsius);
+            expect(freezing.DegreesDelisle).to.be.closeTo(150, 1e-9);
+            expect(new Temperature(150, TemperatureUnits.DegreesDelisle).DegreesCelsius).to.be.closeTo(0, 1e-9);
         });
 
         it("Should return 'NaN' when passing an invalid value to convert", () => {
